@@ -5,14 +5,16 @@
 <h1 align="center">ViddeMail</h1>
 <p align="center"><b>Your mail. Your way.</b><br>A modern email, calendar and contacts app for Linux, Windows and Mac.</p>
 
+<!-- nedlasting -->
 <p align="center">
-  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail-Setup-0.9.8.exe"><img src="https://img.shields.io/badge/Windows-Last%20ned%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Last ned for Windows"></a>
-  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail-0.9.8-mac.dmg"><img src="https://img.shields.io/badge/Mac-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac"></a>
-  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail_0.9.8_amd64.deb"><img src="https://img.shields.io/badge/Linux-Last%20ned%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned for Linux (.deb)"></a>
-  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail-0.9.8.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage-8b5cf6?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned AppImage"></a>
-  <a href="https://github.com/Doser86/ViddeMail/releases/latest"><img src="https://img.shields.io/badge/Fedora-Last%20ned%20.rpm-6366f1?style=for-the-badge&logo=fedora&logoColor=white" alt="Fedora (.rpm)"></a>
-  <a href="https://github.com/Doser86/ViddeMail/releases/latest"><img src="https://img.shields.io/badge/Bazzite-Last%20ned%20Flatpak-8b5cf6?style=for-the-badge&logo=flatpak&logoColor=white" alt="Bazzite (Flatpak)"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.10/ViddeMail-Setup-0.9.10.exe"><img src="https://img.shields.io/badge/Windows-Last%20ned%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.10/ViddeMail-0.9.10-mac.dmg"><img src="https://img.shields.io/badge/Mac-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Mac"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.10/ViddeMail_0.9.10_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu%20·%20Debian%20·%20Mint-Last%20ned%20.deb-6366f1?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.10/ViddeMail_0.9.10_x86_64.rpm"><img src="https://img.shields.io/badge/Fedora-Last%20ned%20.rpm-6366f1?style=for-the-badge&logo=fedora&logoColor=white" alt="Fedora (.rpm)"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.10/ViddeMail-0.9.10-x86_64.flatpak"><img src="https://img.shields.io/badge/Bazzite-Last%20ned%20Flatpak-8b5cf6?style=for-the-badge&logo=flatpak&logoColor=white" alt="Bazzite / Fedora Atomic (Flatpak)"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.10/ViddeMail-0.9.10.AppImage"><img src="https://img.shields.io/badge/Linux-Last%20ned%20AppImage-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Linux (AppImage)"></a>
 </p>
+<!-- /nedlasting -->
 <p align="center"><sub>Versjon 0.9.8 · <a href="https://github.com/Doser86/ViddeMail/releases">Alle versjoner</a> · <a href="#install">Installering</a> · <a href="#norsk">Norsk</a></sub></p>
 
 
