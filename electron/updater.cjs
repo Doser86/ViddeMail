@@ -3,6 +3,7 @@ const { app, net, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const linux = require('./linuxpakke.cjs');
 
 const REPO = 'Doser86/ViddeMail';
 const LATEST = () => process.env.NORDMAIL_UPDATE_URL || `https://api.github.com/repos/${REPO}/releases/latest`;
@@ -15,12 +16,13 @@ function newer(a, b) {
   return false;
 }
 
-/** Hvilken fil passer: AppImage hvis appen kjører som AppImage, ellers .deb på Linux, .exe på Windows, .dmg på Mac. */
+/** Hvilken fil passer: på Linux samme format som installasjonen (AppImage, Flatpak, .rpm eller .deb), .exe på Windows, .dmg på Mac. */
 function pickAsset(assets, platform = process.platform, appImage = !!process.env.APPIMAGE) {
   const by = (re) => assets.find((a) => re.test(a.name));
   if (platform === 'win32') return by(/\.exe$/i);
   if (platform === 'darwin') return by(/\.dmg$/i);
-  return appImage ? by(/\.AppImage$/i) : (by(/amd64\.deb$/i) || by(/\.deb$/i));
+  if (appImage) return by(/\.AppImage$/i);
+  return linux.velgFil(assets);
 }
 
 let latest = null;
@@ -74,7 +76,7 @@ async function install(onProgress) {
     fs.copyFileSync(target, ny); fs.chmodSync(ny, 0o755); fs.renameSync(ny, gammel);
     app.relaunch({ execPath: gammel }); app.exit(0); return { file: target, how: 'installed' };
   }
-  if (process.platform === 'linux' && /\.deb$/i.test(target) && (await kjor('pkexec', ['dpkg', '-i', target]))) {
+  if (process.platform === 'linux' && /\.(deb|rpm)$/i.test(target) && (await linux.installerPakke(target))) {
     app.relaunch(); app.exit(0); return { file: target, how: 'installed' };
   }
   if (process.platform === 'win32' && /\.exe$/i.test(target)) {

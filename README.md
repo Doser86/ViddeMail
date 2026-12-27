@@ -10,6 +10,8 @@
   <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail-0.9.8-mac.dmg"><img src="https://img.shields.io/badge/Mac-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac"></a>
   <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail_0.9.8_amd64.deb"><img src="https://img.shields.io/badge/Linux-Last%20ned%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned for Linux (.deb)"></a>
   <a href="https://github.com/Doser86/ViddeMail/releases/download/v0.9.8/ViddeMail-0.9.8.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage-8b5cf6?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned AppImage"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/latest"><img src="https://img.shields.io/badge/Fedora-Last%20ned%20.rpm-6366f1?style=for-the-badge&logo=fedora&logoColor=white" alt="Fedora (.rpm)"></a>
+  <a href="https://github.com/Doser86/ViddeMail/releases/latest"><img src="https://img.shields.io/badge/Bazzite-Last%20ned%20Flatpak-8b5cf6?style=for-the-badge&logo=flatpak&logoColor=white" alt="Bazzite (Flatpak)"></a>
 </p>
 <p align="center"><sub>Versjon 0.9.8 · <a href="https://github.com/Doser86/ViddeMail/releases">Alle versjoner</a> · <a href="#install">Installering</a> · <a href="#norsk">Norsk</a></sub></p>
 
@@ -50,7 +52,7 @@
 
 ## Install
 
-Download the latest `.deb` or `.AppImage` from **[Releases](https://github.com/Doser86/ViddeMail/releases/latest)**.
+Download the latest `.deb`, `.rpm`, `.flatpak` or `.AppImage` from **[Releases](https://github.com/Doser86/ViddeMail/releases/latest)**.
 
 **Ubuntu, Zorin OS, Linux Mint, Debian, Pop!_OS**
 
@@ -59,11 +61,25 @@ cd ~/Downloads
 sudo apt install ./ViddeMail_*_amd64.deb
 ```
 
+**Fedora**
+
+```bash
+sudo dnf install ./ViddeMail_*_x86_64.rpm
+```
+
+**Bazzite, Fedora Atomic (Silverblue, Kinoite) – recommended: Flatpak**
+
+```bash
+flatpak install --user ./ViddeMail-*-x86_64.flatpak
+```
+
+Accounts, settings and the mail database are shared with the `.deb`/`.rpm`/AppImage versions (`~/.config/ViddeMail`).
+
 **Other distributions (AppImage)**
 
 ```bash
 chmod +x ViddeMail-*.AppImage
-./ViddeMail-*.AppImage
+./ViddeMail-*.AppImage   # missing libfuse.so.2? add --appimage-extract-and-run
 ```
 
 ## Build from source
@@ -75,7 +91,7 @@ git clone https://github.com/Doser86/ViddeMail.git
 cd ViddeMail
 npm install
 npm run app        # build and start the desktop app
-npm run dist       # .deb and .AppImage in release/
+npm run dist       # .deb, .rpm and .AppImage in release/
 ```
 
 Development with live reload:

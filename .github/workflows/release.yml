@@ -18,9 +18,10 @@ jobs:
       matrix:
         include:
           - os: ubuntu-22.04
-            args: --linux deb AppImage
+            args: --linux deb rpm AppImage
             files: |
               release/*.deb
+              release/*.rpm
               release/*.AppImage
           - os: windows-latest
             args: --win nsis
@@ -38,11 +39,23 @@ jobs:
       - id: v
         shell: bash
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: rpmbuild (for .rpm)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder ${{ matrix.args }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Flatpak-oppskrift (fra linux-unpacked)
+        if: runner.os == 'Linux'
+        run: |
+          command -v convert >/dev/null || command -v magick >/dev/null || sudo apt-get install -y -qq imagemagick
+          node linux/flatpak.cjs --app . --unpacked release/linux-unpacked --ut flatpak-bygg
+          tar -C flatpak-bygg -cf flatpak-bygg.tar .
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with: { name: flatpak-bygg, path: flatpak-bygg.tar, retention-days: 3 }
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.v.outputs.version }}
@@ -53,4 +66,43 @@ jobs:
           body: |
             **Windows:** last ned `ViddeMail-Setup-${{ steps.v.outputs.version }}.exe` og dobbeltklikk.
             **Mac:** last ned `ViddeMail-${{ steps.v.outputs.version }}-mac.dmg`, åpne den og dra ViddeMail til Programmer.
-            **Linux (Ubuntu, Zorin, Mint):** last ned `.deb` og dobbeltklikk. Andre: `.AppImage`.
+            **Linux:** Ubuntu, Debian, Zorin og Mint: `.deb` · Fedora: `.rpm` · Bazzite og andre: `.flatpak` (anbefalt) eller `.AppImage`.
+
+  # Flatpak (foretrukket på Bazzite/Fedora Atomic): samme program som .deb/.rpm/AppImage, bygget fra linux-unpacked.
+  flatpak:
+    needs: build
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+    outputs:
+      ver: ${{ steps.v.outputs.ver }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: flatpak-bygg }
+      - id: v
+        run: |
+          mkdir fp && tar -C fp -xf flatpak-bygg.tar
+          echo "id=$(cat fp/id.txt)" >> "$GITHUB_OUTPUT"
+          echo "ver=$(sed -n 's/^# Laget av .* ViddeMail \([^ ]*\) .*/\1/p' fp/*.yml | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
+        with:
+          manifest-path: fp/${{ steps.v.outputs.id }}.yml
+          bundle: ViddeMail-${{ steps.v.outputs.ver }}-x86_64.flatpak
+          cache: false
+          upload-artifact: true
+  flatpak-publiser:
+    needs: flatpak
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "ViddeMail-*"
+          merge-multiple: true
+          path: fp
+      - name: Legg Flatpak-fila på utgivelsen
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ls -la fp
+          gh release upload "v${{ needs.flatpak.outputs.ver }}" fp/*.flatpak --clobber -R "${{ github.repository }}"
